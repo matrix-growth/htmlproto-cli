@@ -326,16 +326,19 @@ const commands = {
         summary: typeof flags.summary === 'string' ? flags.summary : '',
       });
       out(flags, { site }, [
-        publish ? '已发布到产品社区' : '已从产品社区下架',
+        publish ? '已发布到产品社区（预览图由服务端自动生成）' : '已从产品社区下架',
         `短链：${site.url}`,
       ]);
     } catch (err) {
-      // 社区发布要求已有页面截图（网页端生成），CLI 无法在终端截图 —— 给出明确指引。
-      if (err instanceof CliError && /截图|缩略图/.test(err.message)) {
+      // 服务端会自动生成预览图；若仍报截图相关错误，多半是服务端未装 Chromium
+      // 或原型渲染失败，给出可执行的排查方向而不是让用户去网页点一次。
+      if (err instanceof CliError && /截图|缩略图|预览图/.test(err.message)) {
         throw new CliError(err.message, {
           status: err.status,
-          hint: '发布社区需要页面预览图：请先在网站控制台打开该原型 →「发布社区」，生成一次预览图后再用 CLI 发布。\n'
-            + '之后 `htmlproto community <站点ID> publish` 就能直接成功。',
+          hint: '服务端会在发布时自动渲染原型并生成预览图。若失败，请确认：\n'
+            + '1) 原型 visibility 为 public（密码访问的原型不能发布社区）；\n'
+            + '2) 原型入口 HTML 能正常渲染；\n'
+            + '3) 稍后重试（服务端截图约需 3 秒）。',
         });
       }
       throw err;
