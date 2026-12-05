@@ -1,0 +1,31 @@
+{
+  "name": "htmlproto-cli",
+  "version": "1.0.0",
+  "description": "Publish local HTML prototypes to HTMLProto from the terminal or an AI agent. Manage versions, community publishing, titles and password access.",
+  "type": "module",
+  "bin": {
+    "htmlproto": "bin/htmlproto.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "SKILL.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "htmlproto",
+    "prototype",
+    "publish",
+    "cli",
+    "agent",
+    "skill"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yangdavip/htmlproto-cli.git"
+  }
+}
