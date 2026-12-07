@@ -13,16 +13,16 @@ CLI 默认**不会**作为全局命令安装。直接敲 `htmlproto` 报 `comman
 
 ```bash
 # 方式 A：免安装，每次用 npx 调用（推荐，无需改动环境）
-npx github:yangdavip/htmlproto-cli --help
+npx github:matrix-growth/htmlproto-cli --help
 
 # 方式 B：全局安装一次，之后可直接用 htmlproto 短命令
-npm install -g github:yangdavip/htmlproto-cli
+npm install -g github:matrix-growth/htmlproto-cli
 ```
 
-**本技能后续所有命令示例都写作 `htmlproto`。** 若你用的是方式 A（未全局安装），把示例里的 `htmlproto` 替换为 `npx github:yangdavip/htmlproto-cli` 再执行。例如：
+**本技能后续所有命令示例都写作 `htmlproto`。** 若你用的是方式 A（未全局安装），把示例里的 `htmlproto` 替换为 `npx github:matrix-growth/htmlproto-cli` 再执行。例如：
 
 ```bash
-npx github:yangdavip/htmlproto-cli whoami --json
+npx github:matrix-growth/htmlproto-cli whoami --json
 ```
 
 需要 Node.js 18+。
@@ -145,7 +145,7 @@ htmlproto access <站点ID> password --password "用户指定的密码" --json
 
 | 现象 | 原因与处理 |
 |---|---|
-| `command not found: htmlproto`（退出码 127） | CLI 未全局安装。改用 `npx github:yangdavip/htmlproto-cli <命令>`，或按「安装方式」全局安装一次 |
+| `command not found: htmlproto`（退出码 127） | CLI 未全局安装。改用 `npx github:matrix-growth/htmlproto-cli <命令>`，或按「安装方式」全局安装一次 |
 | `未登录` | 运行 `htmlproto login --token <token>` |
 | `API Token 无效或已吊销`（401） | Token 失效，回网站重新生成 |
 | `无权管理该原型`（403） | Token 属于其他账户，换正确账户的 Token |
@@ -155,4 +155,4 @@ htmlproto access <站点ID> password --password "用户指定的密码" --json
 
 ## 安装
 
-见开头「安装方式」。免安装用 `npx github:yangdavip/htmlproto-cli <命令>`；需要短命令则 `npm install -g github:yangdavip/htmlproto-cli`（Node.js 18+）。
+见开头「安装方式」。免安装用 `npx github:matrix-growth/htmlproto-cli <命令>`；需要短命令则 `npm install -g github:matrix-growth/htmlproto-cli`（Node.js 18+）。

@@ -9,13 +9,13 @@
 无需安装，直接用 npx（从 GitHub 拉取）：
 
 ```bash
-npx github:yangdavip/htmlproto-cli --help
+npx github:matrix-growth/htmlproto-cli --help
 ```
 
 或全局安装（后续调用更快）：
 
 ```bash
-npm install -g github:yangdavip/htmlproto-cli
+npm install -g github:matrix-growth/htmlproto-cli
 ```
 
 ## 快速开始
